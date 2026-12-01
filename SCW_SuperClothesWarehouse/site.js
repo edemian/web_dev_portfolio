@@ -1,316 +1,354 @@
-// ======================================
-// PRODUCT DATA
-// ======================================
-
-var imgurl877 = "Images/";
-
-var product1 = {
-    name: "Women's Floral Lace Top",
-    id: "Womens_Top",
-    desc: "Elegant floral lace top with soft detailing and a modern feminine fit."
-};
-
-var product2 = {
-    name: "Women's Long Maxi Dress",
-    id: "Womens_Dress",
-    desc: "Flowy, comfortable maxi dress perfect for casual and formal occasions."
-};
-
-var product3 = {
-    name: "Women's Quilted Jacket",
-    id: "Womens_Jacket",
-    desc: "Classic quilted jacket with a modern tailored fit."
-};
-
-var product4 = {
-    name: "Women's Classic Blue Jeans",
-    id: "Womens_Product4",
-    desc: "Comfortable stretch denim jeans with a flattering fit and timeless style."
-};
-
-var product5 = {
-    name: "Women's Summer Floral Dress",
-    id: "Womens_Product5",
-    desc: "Lightweight floral summer dress featuring a breezy design perfect for warm weather."
-};
-
-
-// ======================================
-// DEAL PRODUCTS
-// ======================================
-
-var products = [
-
-    {
-        name: "Women's Floral Lace Top",
-        price: 9.99,
-        img: imgurl877 + "Womens_Top.gif"
-    },
-
-    {
-        name: "Women's Long Maxi Dress",
-        price: 19.99,
-        img: imgurl877 + "Womens_Dress.gif"
-    },
-
-    {
-        name: "Women's Quilted Jacket",
-        price: 29.99,
-        img: imgurl877 + "Womens_Jacket.gif"
-    },
-
-    {
-        name: "Women's Classic Blue Jeans",
-        price: 14.99,
-        img: imgurl877 + "Womens_Product4.gif"
-    },
-
-    {
-        name: "Women's Summer Floral Dress",
-        price: 24.99,
-        img: imgurl877 + "Womens_Product5.gif"
-    }
-
-];
-
 
 // ======================================
 // GLOBAL VARIABLES
 // ======================================
 
-var hand = [];
-var dealIndex = -1;
-
-var popupWindow = null;
 var adNumber = 1;
 
-var cart = [];
+var cart =
+    JSON.parse(
+        localStorage.getItem("cart")
+    ) || [];
 
 
 // ======================================
-// DISPLAY PRODUCT
+// Trending
 // ======================================
+const trendingProducts = [
 
-function execButton637(product) {
-    let productURL =
-        imgurl877 + product.id + ".gif";
+    {
+        name: "Rainbow Ombre Hoodie",
+        price: 39.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "25% OFF"
+    },
 
-    let html = `
+    {
+        name: "Vintage Rock Graphic Dress",
+        price: 44.99,
+        rating: "★★★★★",
+        sale: false
+    },
 
-        <h2>My Product:</h2>
+    {
+        name: "Rose Print Cold-Shoulder Top",
+        price: 34.99,
+        rating: "★★★★☆",
+        sale: true,
+        discount: "20% OFF"
+    },
 
-        Product Name:
-        ${product.name}
-        <br>
-
-        Product ID:
-        ${product.id}
-        <br>
-
-        Product Description:
-        ${product.desc}
-
-        <br><br>
-
-        Product Image:
-        <br>
-
-        <img
-            class="product-img"
-            src="${productURL}"
-            alt="${product.name}"
-            width="250">
-        <br><br>
-
-        ${makeLinkBar428(product.name, "9.99")}
-
-    `;
-
-    document.getElementById("main742").innerHTML = html;
-}
-
-
-// ======================================
-// SHOPPING CART
-// ======================================
-
-function makeLinkBar428(productName, productPrice) {
-    return `
-
-        <div class="cart-box">
-
-            <b>Shopping Cart Links:</b>
-
-            <br><br>
-
-            <button
-                onclick="addToCart('${productName}')">
-
-                Add to Cart
-
-            </button>
-
-        </div>
-
-    `;
-}
-
-function addToCart(itemName) {
-    cart.push(itemName);
-
-    alert(
-        itemName +
-        " added to cart!\n\n" +
-        "Items in cart: " +
-        cart.length
-    );
-}
-
-
-// ======================================
-// SHUFFLE DEALS
-// ======================================
-
-function shuffleDeals() {
-    for (let i = products.length - 1; i > 0; i--) {
-        let j = Math.floor(
-            Math.random() * (i + 1)
-        );
-
-        [products[i], products[j]] =
-            [products[j], products[i]];
-    }
-}
-
-
-// ======================================
-// SHOW DEALS
-// ======================================
-
-function dealClothingDeals() {
-    shuffleDeals();
-
-    hand = [];
-    dealIndex = 0;
-
-    for (let i = 0; i < 5; i++) {
-        hand.push(products[i]);
+    {
+        name: "Classic Cargo Denim Jeans",
+        price: 54.99,
+        rating: "★★★★★",
+        sale: false
     }
 
-    let html = `
-        <h2>Today's Clothing Deals</h2>
-        <div style="display:flex; gap:20px; flex-wrap:wrap;">
-    `;
-
-    html += renderDealCard(hand[0], 0, true);
-    html += renderDealCard(hand[1], 1, true);
-
-    html += renderDealCard(null, 2, false);
-    html += renderDealCard(null, 3, false);
-    html += renderDealCard(null, 4, false);
-
-    html += "</div>";
-
-    document.getElementById("main742").innerHTML =
-        html;
-
-    dealIndex = 2;
-}
-
+];
 
 // ======================================
-// DEAL CARD
+// LONG MAXI DRESSES
 // ======================================
 
-function renderDealCard(item, index, revealed) {
-    if (revealed) {
-        return `
-        <div id="deal${index}" class="deal-card">
-            <img
-                src="${item.img}"
-                class="deal-img"
-                alt="${item.name}">
-            <br>
-            <strong>${item.name}</strong>
-            <br>
-            $${item.price.toFixed(2)}
-        </div>
-        `;
+const maxiDressProducts = [
+
+    {
+        name: "Bohemian Print Maxi Dress",
+        price: 44.99,
+        rating: "★★★★★",
+        sale: false
+    },
+
+    {
+        name: "Olive Tiered Maxi Dress",
+        price: 49.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "25% OFF"
+    },
+
+    {
+        name: "Olive Lace Maxi Dress",
+        price: 39.99,
+        rating: "★★★★★",
+        sale: false
+    },
+
+    {
+        name: "Floral Evening Maxi Dress",
+        price: 59.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "30% OFF"
+    },
+
+    {
+        name: "Tropical Breeze Maxi Dress",
+        price: 42.99,
+        rating: "★★★★☆",
+        sale: false
+    },
+
+    {
+        name: "Midnight Elegance Maxi Dress",
+        price: 69.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "40% OFF"
+    },
+
+    {
+        name: "Button-Front Casual Maxi Dress",
+        price: 37.99,
+        rating: "★★★★☆",
+        sale: false
+    },
+
+    {
+        name: "Vintage Floral Maxi Dress",
+        price: 54.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "20% OFF"
+    }
+    
+];
+
+// ======================================
+// Summer DRESSES
+// ======================================
+
+const summerDressProducts = [
+
+    {
+        name: "Sky Blue Ribbon Sundress",
+        price: 38.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "20% OFF"
+    },
+
+    {
+        name: "Spring Blossom Midi Dress",
+        price: 42.99,
+        rating: "★★★★★",
+        sale: false
+    },
+
+    {
+        name: "Coastal Charm Strapless Dress",
+        price: 36.99,
+        rating: "★★★★☆",
+        sale: false
+    },
+
+    {
+        name: "Red Floral Vacation Dress",
+        price: 39.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "25% OFF"
+    },
+
+    {
+        name: "Seaside Breeze Maxi Dress",
+        price: 44.99,
+        rating: "★★★★★",
+        sale: false
+    },
+
+    {
+        name: "Sunflower Summer Dress",
+        price: 34.99,
+        rating: "★★★★☆",
+        sale: true,
+        discount: "15% OFF"
+    },
+
+    {
+        name: "Ocean Mist Ruffle Collection",
+        price: 62.99,
+        rating: "★★★★★",
+        sale: false
+    },
+
+    {
+        name: "Sunset Beach Slip Collection",
+        price: 64.99,
+        rating: "★★★★☆",
+        sale: false
+    },
+
+    {
+        name: "City Stroll Summer Collection",
+        price: 68.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "30% OFF"
     }
 
-    return `
-    <div id="deal${index}" class="deal-card">
-        <div class="hidden-deal">
-            Hidden Deal
-        </div>
-    </div>
-    `;
-}
-
+];
 
 // ======================================
-// REVEAL DEAL
+// Jackets
 // ======================================
+const jacketProducts = [
 
-function revealNextDeal() {
-    if (dealIndex === -1) {
-        alert("Click Show Deals first.");
-        return;
+    {
+        name: "Classic Olive Quilted Jacket",
+        price: 49.99,
+        rating: "★★★★★",
+        sale: false
+    },
+
+    {
+        name: "Urban Black Moto Jacket",
+        price: 64.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "25% OFF"
+    },
+
+    {
+        name: "Arctic Hooded Puffer Coat",
+        price: 89.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "35% OFF"
+    },
+
+    {
+        name: "Everyday Black Zip Jacket",
+        price: 54.99,
+        rating: "★★★★☆",
+        sale: false
+    },
+
+    {
+        name: "Blue Floral Casual Jacket",
+        price: 44.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "20% OFF"
+    },
+
+    {
+        name: "Spring Blossom Lightweight Jacket",
+        price: 47.99,
+        rating: "★★★★☆",
+        sale: false
+    },
+
+    {
+        name: "Monochrome Floral Bomber Jacket",
+        price: 59.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "30% OFF"
     }
 
-    if (dealIndex >= 5) {
-        alert("All deals revealed.");
-        return;
+];
+
+// ======================================
+// Jeans
+// ======================================
+const jeansProducts = [
+
+    {
+        name: "Lace-Up Flare Denim Jeans",
+        price: 49.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "25% OFF"
+    },
+
+    {
+        name: "Sunflower Embroidered Jeans",
+        price: 44.99,
+        rating: "★★★★★",
+        sale: false
+    },
+
+    {
+        name: "Classic Wide-Leg Denim Jeans",
+        price: 39.99,
+        rating: "★★★★☆",
+        sale: false
+    },
+
+    {
+        name: "Floral Embroidered Wide-Leg Jeans",
+        price: 52.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "30% OFF"
+    },
+
+    {
+        name: "Vintage Floral Palazzo Jeans",
+        price: 54.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "20% OFF"
     }
 
-    let item = hand[dealIndex];
-
-    document.getElementById(
-        "deal" + dealIndex
-    ).innerHTML = `
-        <img
-            src="${item.img}"
-            class="deal-img"
-            alt="${item.name}">
-        <br>
-        <strong>${item.name}</strong>
-        <br>
-        $${item.price.toFixed(2)}
-    `;
-
-    dealIndex++;
-}
-
+];
 
 // ======================================
-// RESET DEALS
+// Tops
 // ======================================
+const topsProducts = [
 
-function resetGame441() {
-    hand = [];
-    dealIndex = -1;
+    {
+        name: "Blush Floral Ruffle Blouse",
+        price: 38.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "20% OFF"
+    },
 
-    document.getElementById("main742").innerHTML =
-        `
-        <h2>Today's Clothing Deals</h2>
+    {
+        name: "Daisy Garden Tank Top",
+        price: 24.99,
+        rating: "★★★★☆",
+        sale: false
+    },
 
-        <p>
-            Click Show Deals to begin viewing today's specials.
-        </p>
-    `;
-}
+    {
+        name: "Tropical Bloom Button Shirt",
+        price: 34.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "25% OFF"
+    },
 
+    {
+        name: "Boho Embroidered Lace Top",
+        price: 42.99,
+        rating: "★★★★★",
+        sale: false
+    },
+
+    {
+        name: "Rose Garden Wrap Blouse",
+        price: 36.99,
+        rating: "★★★★★",
+        sale: true,
+        discount: "15% OFF"
+    }
+
+];
 
 // ======================================
 // POPUP ADS
 // ======================================
 
-function popupAd770()
-{
+function popupAd770() {
     let adHTML = "";
 
-    if(adNumber === 1)
-    {
+    if (adNumber === 1) {
         adHTML = `
         <div style="
             background:#efadb7;
@@ -346,8 +384,7 @@ function popupAd770()
         </div>
         `;
     }
-    else if(adNumber === 2)
-    {
+    else if (adNumber === 2) {
         adHTML = `
         <div style="
             background:#c9c4e8;
@@ -383,8 +420,7 @@ function popupAd770()
         </div>
         `;
     }
-    else
-    {
+    else {
         adHTML = `
         <div style="
             width:450px;
@@ -434,7 +470,7 @@ function popupAd770()
     }
 
     document.getElementById("adContent").innerHTML =
-    `
+        `
         <button class="close-btn"
                 onclick="closeAd770()">
             ×
@@ -444,55 +480,46 @@ function popupAd770()
     `;
 
     document.getElementById("adOverlay").style.display =
-    "flex";
+        "flex";
 
     adNumber++;
 
-    if(adNumber > 3)
-    {
+    if (adNumber > 3) {
         adNumber = 1;
     }
 }
 
-function closeAd770()
-{
+function closeAd770() {
     document.getElementById("adOverlay").style.display =
-    "none";
+        "none";
 }
-
-// ======================================
-// CUSTOMER FORM
-// ======================================
-
 
 // ======================================
 // FORM VALIDATION
 // ======================================
 
-function checkForm502()
-{
+function checkForm502() {
     let form =
         document.customerform;
 
     let missing = [];
 
-    if(form.firstname.value.trim() === "")
+    if (form.firstname.value.trim() === "")
         missing.push("First Name");
 
-    if(form.lastname.value.trim() === "")
+    if (form.lastname.value.trim() === "")
         missing.push("Last Name");
 
-    if(form.emailaddr.value.trim() === "")
+    if (form.emailaddr.value.trim() === "")
         missing.push("Email Address");
 
-    if(form.subject.value.trim() === "")
+    if (form.subject.value.trim() === "")
         missing.push("Subject");
 
-    if(form.comments.value.trim() === "")
+    if (form.comments.value.trim() === "")
         missing.push("Comments");
 
-    if(missing.length > 0)
-    {
+    if (missing.length > 0) {
         alert(
             "Please complete:\n\n" +
             missing.join("\n")
@@ -501,7 +528,7 @@ function checkForm502()
     }
 
     document.getElementById("main742").innerHTML =
-    `
+        `
     <div class="thank-you-box">
 
         <h2>✓ Thank You!</h2>
@@ -524,29 +551,687 @@ function checkForm502()
     return false;
 }
 
+function searchProducts() {
+    let searchTerm =
+        document
+            .getElementById("searchInput")
+            .value
+            .toLowerCase();
+
+    if (searchTerm.includes("top")) {
+        window.location.href =
+            "products.html";
+    }
+    else if (searchTerm.includes("dress")) {
+        window.location.href =
+            "products.html";
+    }
+    else if (searchTerm.includes("jacket")) {
+        window.location.href =
+            "products.html";
+    }
+    else {
+        alert(
+            "Sorry, no matching products found."
+        );
+    }
+}
+
+// ======================================
+// SHOPPING CART UPDATE
+// ======================================
+
+function addProductToCart(productName, price) {
+    cart.push({
+        name: productName,
+        price: price
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    updateCartCount();
+
+    alert(
+        productName +
+        " added to cart!"
+    );
+}
+
+function updateCartCount() {
+    let cartCounter =
+        document.getElementById("cartCount");
+
+    if (cartCounter) {
+        cartCounter.innerHTML =
+            cart.length;
+    }
+}
+
 // ======================================
 // PAGE LOAD
 // ======================================
 
-
-window.onload = function()
-{
+window.onload = function () {
     console.log("Site Loaded");
+
+    updateCartCount();
 };
 
-document.addEventListener("DOMContentLoaded", function()
-{
+document.addEventListener("DOMContentLoaded", function () {
     const overlay =
         document.getElementById("adOverlay");
 
-    if (overlay)
-    {
-        overlay.addEventListener("click", function(e)
-        {
-            if (e.target === this)
-            {
+    if (overlay) {
+        overlay.addEventListener("click", function (e) {
+            if (e.target === this) {
                 closeAd770();
             }
         });
     }
 });
+
+// ======================================
+// PRODUCT SLIDERS
+// ======================================
+
+function initSlider(sliderId) {
+    let slider =
+        document.getElementById(sliderId);
+
+    if (!slider) {
+        return;
+    }
+
+    let images =
+        slider.querySelectorAll(".slider-image");
+
+    let current = 0;
+
+    images[current].classList.add("active");
+
+    if (sliderId === "maxiDressSlider") {
+        updateMaxiDressInfo(current);
+    }
+    else if (sliderId === "trendingSlider") {
+        updateCategoryInfo(
+            trendingProducts,
+            current,
+            "trendingName",
+            "trendingRating",
+            "trendingPrice",
+            "trendingSaleBadge"
+        );
+    }
+    else if (sliderId === "summerDressSlider") {
+        updateCategoryInfo(
+            summerDressProducts,
+            current,
+            "summerName",
+            "summerRating",
+            "summerPrice",
+            "summerSaleBadge"
+        );
+    }
+
+    else if (sliderId === "jacketSlider") {
+        updateCategoryInfo(
+            jacketProducts,
+            current,
+            "jacketName",
+            "jacketRating",
+            "jacketPrice",
+            "jacketSaleBadge"
+        );
+    }
+    else if (sliderId === "jeansSlider") {
+        updateCategoryInfo(
+            jeansProducts,
+            current,
+            "jeansName",
+            "jeansRating",
+            "jeansPrice",
+            "jeansSaleBadge"
+        );
+    }
+    else if (sliderId === "topsSlider") {
+        updateCategoryInfo(
+            topsProducts,
+            current,
+            "topsName",
+            "topsRating",
+            "topsPrice",
+            "topsSaleBadge"
+        );
+    }
+
+    let nextButton =
+        slider.querySelector(".next-btn");
+
+    let prevButton =
+        slider.querySelector(".prev-btn");
+
+    nextButton.addEventListener("click", function () {
+        images[current].classList.remove("active");
+
+        current++;
+
+        if (current >= images.length) {
+            current = 0;
+        }
+
+        images[current].classList.add("active");
+
+        if (sliderId === "maxiDressSlider") {
+            updateMaxiDressInfo(current);
+        }
+        else if (sliderId === "trendingSlider") {
+            updateCategoryInfo(
+                trendingProducts,
+                current,
+                "trendingName",
+                "trendingRating",
+                "trendingPrice",
+                "trendingSaleBadge"
+            );
+        }
+        else if (sliderId === "summerDressSlider") {
+            updateCategoryInfo(
+                summerDressProducts,
+                current,
+                "summerName",
+                "summerRating",
+                "summerPrice",
+                "summerSaleBadge"
+            );
+        }
+
+        else if (sliderId === "jacketSlider") {
+            updateCategoryInfo(
+                jacketProducts,
+                current,
+                "jacketName",
+                "jacketRating",
+                "jacketPrice",
+                "jacketSaleBadge"
+            );
+        }
+
+        else if (sliderId === "jeansSlider") {
+            updateCategoryInfo(
+                jeansProducts,
+                current,
+                "jeansName",
+                "jeansRating",
+                "jeansPrice",
+                "jeansSaleBadge"
+            );
+        }
+
+        else if (sliderId === "topsSlider") {
+            updateCategoryInfo(
+                topsProducts,
+                current,
+                "topsName",
+                "topsRating",
+                "topsPrice",
+                "topsSaleBadge"
+            );
+        }
+    });
+
+    prevButton.addEventListener("click", function () {
+        images[current].classList.remove("active");
+
+        current--;
+
+        if (current < 0) {
+            current = images.length - 1;
+        }
+
+        images[current].classList.add("active");
+
+        if (sliderId === "maxiDressSlider") {
+            updateMaxiDressInfo(current);
+        }
+        else if (sliderId === "trendingSlider") {
+            updateCategoryInfo(
+                trendingProducts,
+                current,
+                "trendingName",
+                "trendingRating",
+                "trendingPrice",
+                "trendingSaleBadge"
+            );
+        }
+        else if (sliderId === "summerDressSlider") {
+            updateCategoryInfo(
+                summerDressProducts,
+                current,
+                "summerName",
+                "summerRating",
+                "summerPrice",
+                "summerSaleBadge"
+            );
+        }
+
+        else if (sliderId === "jacketSlider") {
+            updateCategoryInfo(
+                jacketProducts,
+                current,
+                "jacketName",
+                "jacketRating",
+                "jacketPrice",
+                "jacketSaleBadge"
+            );
+        }
+
+        else if (sliderId === "jeansSlider") {
+            updateCategoryInfo(
+                jeansProducts,
+                current,
+                "jeansName",
+                "jeansRating",
+                "jeansPrice",
+                "jeansSaleBadge"
+            );
+        }
+
+        else if (sliderId === "topsSlider") {
+            updateCategoryInfo(
+                topsProducts,
+                current,
+                "topsName",
+                "topsRating",
+                "topsPrice",
+                "topsSaleBadge"
+            );
+        }
+    });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    let hearts =
+        document.querySelectorAll(".favorite-btn");
+
+    hearts.forEach(function (heart) {
+        heart.addEventListener("click", function () {
+            this.classList.toggle("active");
+
+            if (this.classList.contains("active")) {
+                this.innerHTML = "❤";
+            }
+            else {
+                this.innerHTML = "♡";
+            }
+        });
+    });
+
+    initSlider("trendingSlider");
+    initSlider("maxiDressSlider");
+    initSlider("summerDressSlider");
+    initSlider("jacketSlider");
+    initSlider("jeansSlider");
+    initSlider("topsSlider");
+
+    initializeCartButtons();
+
+    generateDealsPage();
+});
+
+function updateCategoryInfo(
+    products,
+    index,
+    nameId,
+    ratingId,
+    priceId,
+    saleId
+) {
+    let product = products[index];
+
+    document.getElementById(nameId).innerHTML =
+        product.name;
+
+    document.getElementById(ratingId).innerHTML =
+        product.rating;
+
+    document.getElementById(priceId).innerHTML =
+        "$" + product.price.toFixed(2);
+
+    let badge =
+        document.getElementById(saleId);
+
+    if (product.sale) {
+        badge.style.display = "block";
+        badge.innerHTML =
+            product.discount;
+    }
+    else {
+        badge.style.display = "none";
+    }
+}
+
+function updateMaxiDressInfo(index) {
+    let product =
+        maxiDressProducts[index];
+
+    document.getElementById("maxiName")
+        .innerHTML =
+        product.name;
+
+    document.getElementById("maxiPrice")
+        .innerHTML =
+        "$" + product.price.toFixed(2);
+
+    document.getElementById("maxiRating")
+        .innerHTML =
+        product.rating;
+
+    let badge =
+        document.getElementById("maxiSaleBadge");
+
+    if (product.sale) {
+        badge.style.display = "block";
+        badge.innerHTML =
+            product.discount;
+    }
+    else {
+        badge.style.display = "none";
+    }
+}
+
+function initializeCartButtons() {
+    let buttons =
+        document.querySelectorAll(".add-cart-btn");
+
+    buttons.forEach(function (button) {
+        button.addEventListener(
+            "click",
+            function () {
+                let card =
+                    this.closest(
+                        ".product-category"
+                    );
+
+                let productName =
+                    card.querySelector(
+                        ".product-description"
+                    ).innerText;
+
+                let productPrice =
+                    card.querySelector(
+                        ".product-price"
+                    ).innerText;
+
+                productPrice =
+                    Number(
+                        productPrice.replace("$", "")
+                    );
+
+                addProductToCart(
+                    productName,
+                    productPrice
+                );
+            }
+        );
+    });
+}
+
+function openCart() {
+    renderCart();
+
+    document.getElementById(
+        "cartOverlay"
+    ).style.display = "flex";
+}
+
+function closeCart() {
+    document.getElementById(
+        "cartOverlay"
+    ).style.display = "none";
+}
+
+function renderCart() {
+    let cartItems =
+        document.getElementById(
+            "cartItems"
+        );
+
+    let total = 0;
+    let html = "";
+
+    if (cart.length === 0) {
+        cartItems.innerHTML =
+            `
+        <div class="empty-cart">
+            <h3>Your Cart Is Empty</h3>
+            <p>
+                Continue shopping to discover
+                our latest fashion collection.
+            </p>
+        </div>
+    `;
+
+        document.getElementById(
+            "cartTotal"
+        ).innerHTML =
+            "Total: $0.00";
+
+        return;
+    }
+
+    cart.forEach(function (item, index) {
+        total += item.price;
+
+        html += `
+        <div class="cart-item">
+
+            <div>
+                <strong>${item.name}</strong>
+                <br>
+                $${item.price.toFixed(2)}
+            </div>
+
+            <button
+                class="remove-btn"
+                onclick="removeCartItem(${index})">
+                Remove
+            </button>
+        </div>
+        `;
+    });
+
+    cartItems.innerHTML = html;
+
+    document.getElementById(
+        "cartTotal"
+    ).innerHTML =
+        "Total: $" +
+        total.toFixed(2);
+}
+
+function removeCartItem(index) {
+    cart.splice(index, 1);
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    updateCartCount();
+
+    renderCart();
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        alert(
+            "Your shopping cart is empty."
+        );
+
+        return;
+    }
+
+    alert(
+        "Thank you for shopping at Super Clothes Warehouse!\n\nYour order has been successfully placed."
+    );
+
+    cart = [];
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    updateCartCount();
+
+    renderCart();
+
+    closeCart();
+}
+
+function calculateOriginalPrice(product)
+{
+    let discount =
+        parseInt(product.discount);
+
+    return (
+        product.price /
+        (1 - discount / 100)
+    );
+}
+
+function generateDealsPage() {
+    let dealsGrid =
+        document.getElementById("dealsGrid");
+
+    if (!dealsGrid) {
+        return;
+    }
+
+    let allProducts = [
+        ...trendingProducts,
+        ...maxiDressProducts,
+        ...summerDressProducts,
+        ...jacketProducts,
+        ...jeansProducts,
+        ...topsProducts
+    ];
+
+    let saleProducts =
+        allProducts.filter(
+            product => product.sale === true
+        );
+
+    let imageMap = {
+
+        "Rainbow Ombre Hoodie":
+            "Images/trending1.jpg",
+
+        "Rose Print Cold-Shoulder Top":
+            "Images/trending3.jpg",
+
+        "Olive Tiered Maxi Dress":
+            "Images/longmaxidress2.jpg",
+
+        "Floral Evening Maxi Dress":
+            "Images/longmaxidress4.jpg",
+
+        "Midnight Elegance Maxi Dress":
+            "Images/longmaxidress6.jpg",
+
+        "Vintage Floral Maxi Dress":
+            "Images/longmaxidress8.jpg",
+
+        "Sky Blue Ribbon Sundress":
+            "Images/summerdress1.jpg",
+
+        "Red Floral Vacation Dress":
+            "Images/summerdress4.jpg",
+
+        "Sunflower Summer Dress":
+            "Images/summerdress6.jpg",
+
+        "City Stroll Summer Collection":
+            "Images/summerdress9.jpg",
+
+        "Urban Black Moto Jacket":
+            "Images/jacket2.jpg",
+
+        "Arctic Hooded Puffer Coat":
+            "Images/jacket3.jpg",
+
+        "Blue Floral Casual Jacket":
+            "Images/jacket5.jpg",
+
+        "Monochrome Floral Bomber Jacket":
+            "Images/jacket7.jpg",
+
+        "Lace-Up Flare Denim Jeans":
+            "Images/jeans1.jpg",
+
+        "Floral Embroidered Wide-Leg Jeans":
+            "Images/jeans4.jpg",
+
+        "Vintage Floral Palazzo Jeans":
+            "Images/jeans5.jpg",
+
+        "Blush Floral Ruffle Blouse":
+            "Images/womenstop1.jpg",
+
+        "Tropical Bloom Button Shirt":
+            "Images/womenstop3.jpg",
+
+        "Rose Garden Wrap Blouse":
+            "Images/womenstop5.jpg"
+    };
+
+    let html = "";
+
+    saleProducts.forEach(function (product) {
+        html += `
+        <div class="deal-product-card">
+
+            <div class="sale-badge">
+                ${product.discount}
+            </div>
+
+            <img
+                src="${imageMap[product.name]}"
+                alt="${product.name}">
+
+            <h3>
+                ${product.name}
+            </h3>
+
+            <p class="deal-price">
+                <span class="old-price">
+                    $${calculateOriginalPrice(product).toFixed(2)}
+                </span>
+
+                <span class="sale-price">
+                    $${product.price.toFixed(2)}
+                </span>
+
+            </p>
+
+            <button
+                onclick="addProductToCart(
+                    '${product.name}',
+                    ${product.price}
+                )">
+
+                Add To Cart
+
+            </button>
+
+        </div>
+        `;
+    });
+
+    dealsGrid.innerHTML = html;
+}
+

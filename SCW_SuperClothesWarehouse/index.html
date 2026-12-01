@@ -3,164 +3,208 @@
 <html lang="en">
 
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Super Clothes Warehouse - Home</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Clothes Warehouse - Home</title>
 
-<link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css">
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
-<script src="site.js" defer></script>
+    <script src="site.js" defer></script>
 </head>
 
 <body>
 
-<header class="store-header">
-    <div class="logo-section">
+    <header class="store-header">
+        <div class="logo-section">
 
-        <img
-          src="Images/Logo.gif"
-          alt="Super Clothes Warehouse Logo"
-          class="header-logo">
+            <img src="Images/Logo.gif" alt="Super Clothes Warehouse Logo" class="header-logo">
 
-        <p>Women's Fashion</p>
+            <p>Women's Fashion</p>
 
-    </div>
+        </div>
 
-    <div class="header-center">
-      <h2>Super Clothes Warehouse</h2>
-      <p>
-        Quality Women's Fashion • Great Prices • Fast Shipping
-      </p>
-       <nav class="main-nav">
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="products.html">Products</a></li>
-            <li><a href="deals.html">Deals</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </nav>
-    </div>
+        <div class="header-center">
+            <h2>Super Clothes Warehouse</h2>
+            <p>
+                Quality Women's Fashion • Great Prices • Fast Shipping
+            </p>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="deals.html">Deals</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
 
-    <div class="cart-section">
-        🛍️
-        <span class="cart-count">2</span>
-    </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search products...">
 
-</header>
+                <button class="search-btn" onclick="searchProducts()">
+                    <i class="fa fa-search"></i>
+                </button>
+            </div>
+        </div>
 
-<section class="featured-section">
+        <div class="cart-section" onclick="openCart()">
+            🛍️
+            <span class="cart-count" id="cartCount">
+                0
+            </span>
+        </div>
 
-    <div class="featured-image">
+    </header>
 
-        <img
-            src="Images/White_Dress.png"
-            alt="White Dress Collection">
+    <section class="featured-section">
 
-    </div>
+        <div class="featured-image">
 
-    <div class="featured-text">
+            <img src="Images/White_Dress.png" alt="White Dress Picture">
 
-        <div class="hero-title-row">
-            <div class="hero-line"></div>
-            <h2>
-                Your New
+        </div>
+
+        <div class="featured-text">
+
+            <div class="hero-title-row">
+                <div class="hero-line"></div>
+                <h2>
+                    Your New
+                </h2>
+
+            </div>
+
+            <h2 class="hero-second-line">
+                Everyday Style
             </h2>
 
+            <p>
+                Super Clothes Warehouse is your destination for stylish and comfortable clothing for every occasion.
+            </p>
+
+            <p class="read-more">
+                Read More
+            </p>
+
+
+
+            <div class="hero-buttons">
+
+                <a href="products.html" class="hero-button">
+                    Explore More
+                </a>
+
+                <a href="products.html" class="hero-arrow">
+                    ►
+                </a>
+            </div>
         </div>
 
-        <h2 class="hero-second-line">
-            Everyday Style
-        </h2>
+    </section>
+
+    <section class="collection-section">
+
+        <h2>New Collection</h2>
 
         <p>
-            Super Clothes Warehouse is your destination for stylish and comfortable clothing for every occasion.
+            Discover the newest arrivals for 2027
         </p>
 
-        <p class="read-more">
-            Read More
-        </p>
+        <div class="collection-gallery">
 
+            <a href="products.html#jackets" class="collection-card">
 
+                <img src="Images/group1.jpg" alt="Women's Jackets">
 
-        <div class="hero-buttons">
+                <h3>Women's Jackets</h3>
 
-            <a href="products.html"
-                class="hero-button">
-                Explore More
             </a>
 
-            <a href="products.html"
-                class="hero-arrow">
-                 ►
+            <a href="products.html#jeans" class="collection-card">
+
+                <img src="Images/group2.jpg" alt="Women's Jeans">
+
+                <h3>Women's Jeans</h3>
+
             </a>
+
+            <a href="products.html#dresses" class="collection-card">
+
+                <img src="Images/group3.jpg" alt="Dresses">
+
+                <h3>Dresses</h3>
+
+            </a>
+
+            <a href="products.html#tops" class="collection-card">
+
+                <img src="Images/group4.jpg" alt="Women's Tops">
+
+                <h3>Women's Tops</h3>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        <div class="footer-contact">
+            Super Clothes Warehouse •
+            344 Main St. Valencia, CA 91344 •
+            (555) 701-1234
+        </div>
+
+        <div class="footer-social">
+
+            <a href="mailto:info@superclotheswarehouse.com">
+                <i class="fa fa-envelope"></i>
+                Email
+            </a>
+
+            <a href="#">
+                <i class="fa fa-facebook"></i>
+                Facebook
+            </a>
+
+            <a href="#">
+                <i class="fa fa-instagram"></i>
+                Instagram
+            </a>
+
+        </div>
+
+        <div class="footer-copy">
+            © 2026 Super Clothes Warehouse.
+            All rights reserved.
+        </div>
+    </footer>
+
+    <div id="cartOverlay" class="cart-overlay">
+        <div class="cart-modal">
+            <button class="close-btn" onclick="closeCart()">
+                ×
+            </button>
+
+            <h2>
+                Shopping Cart
+            </h2>
+
+            <div id="cartItems">
+            </div>
+
+            <h3 id="cartTotal">
+                Total: $0.00
+            </h3>
+
+            <button id="checkoutBtn" class="checkout-btn" onclick="checkout()">
+                Checkout
+            </button>
         </div>
     </div>
 
-</section>
-
-<section class="collection-section">
-
-    <h2>New Collection</h2>
-
-    <p>
-        Discover the newest arrivals for 2026
-    </p>
-
-    <div class="collection-box">
-
-        <button class="collection-arrow">
-            ❮
-        </button>
-
-        <img
-            src="Images/Group1.webp"
-            alt="New Collection"
-            class="collection-image">
-
-        <button class="language-btn">
-            ENG ▼
-        </button>
-
-    </div>
-
-</section>
-
-<footer>
-
-<div class="footer-contact">
-Super Clothes Warehouse •
-344 Main St. Valencia, CA 91344 •
-(555) 701-1234
-</div>
-
-<div class="footer-social">
-
-<a href="mailto:info@superclotheswarehouse.com">
-<i class="fa fa-envelope"></i>
-Email
-</a>
-
-<a href="#">
-<i class="fa fa-facebook"></i>
-Facebook
-</a>
-
-<a href="#">
-<i class="fa fa-instagram"></i>
-Instagram
-</a>
-
-</div>
-
-<div class="footer-copy">
-© 2026 Super Clothes Warehouse.
-All rights reserved.
-</div>
-
-</footer>
-
 </body>
+
 </html>

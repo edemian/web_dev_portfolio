@@ -3,157 +3,329 @@
 <html lang="en">
 
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Super Clothes Warehouse - Products</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Clothes Warehouse - Products</title>
 
-<link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css">
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
-<script src="site.js" defer></script>
+    <script src="site.js" defer></script>
 </head>
 
 <body>
 
-<header class="store-header">
-    <div class="logo-section">
-        <img
-            src="Images/Logo.gif"
-            alt="Super Clothes Warehouse Logo"
-            class="header-logo">
-        <p>Women's Fashion</p>
+    <header class="store-header">
+        <div class="logo-section">
+            <img src="Images/Logo.gif" alt="Super Clothes Warehouse Logo" class="header-logo">
+            <p>Women's Fashion</p>
+        </div>
+
+        <div class="header-center">
+            <h2>Super Clothes Warehouse</h2>
+
+            <p>
+                Quality Women's Fashion • Great Prices • Fast Shipping
+            </p>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="deals.html">Deals</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="cart-section" onclick="openCart()">
+            🛍️
+            <span class="cart-count" id="cartCount">
+                0
+            </span>
+        </div>
+    </header>
+
+    <main id="main742">
+
+        <section class="collection-section">
+            <h2>Women's Fashion Collection</h2>
+            <p>
+                Explore our latest styles and trending fashion collections
+            </p>
+            <div class="collection-links">
+                <a href="#trending">Trending</a>
+                <a href="#dresses">Dresses</a>
+                <a href="#jackets">Jackets</a>
+                <a href="#jeans">Jeans</a>
+                <a href="#tops">Tops</a>
+            </div>
+        </section>
+
+        <div class="products-grid">
+
+            <section id="trending" class="product-category">
+                <div class="product-slider" id="trendingSlider">
+                    <button class="slider-btn prev-btn">❮</button>
+                    <button class="slider-btn next-btn">❯</button>
+                    <img src="Images/trending1.jpg" class="slider-image" alt="">
+                    <img src="Images/trending2.jpg" class="slider-image" alt="">
+                    <img src="Images/trending3.jpg" class="slider-image" alt="">
+                    <img src="Images/trending4.jpg" class="slider-image" alt="">
+                </div>
+
+                <div class="product-info">
+                    <div class="sale-badge" id="trendingSaleBadge">
+                    </div>
+                    <button class="favorite-btn">
+                        ♡
+                    </button>
+                    <h3>
+                        Trending
+                    </h3>
+                    <div class="product-description" id="trendingName">
+                    </div>
+                    <div class="product-rating" id="trendingRating">
+                    </div>
+                    <div class="product-price" id="trendingPrice">
+                    </div>
+                    <button class="add-cart-btn">
+                        Add To Cart
+                    </button>
+                </div>
+            </section>
+
+            <section id="dresses" class="product-category">
+                <div class="product-slider" id="maxiDressSlider">
+                    <button class="slider-btn prev-btn">❮</button>
+                    <button class="slider-btn next-btn">❯</button>
+                    <img src="Images/longmaxidress1.jpg" class="slider-image" alt="">
+                    <img src="Images/longmaxidress2.jpg" class="slider-image" alt="">
+                    <img src="Images/longmaxidress3.jpg" class="slider-image" alt="">
+                    <img src="Images/longmaxidress4.jpg" class="slider-image" alt="">
+                    <img src="Images/longmaxidress5.jpg" class="slider-image" alt="">
+                    <img src="Images/longmaxidress6.jpg" class="slider-image" alt="">
+                    <img src="Images/longmaxidress7.jpg" class="slider-image" alt="">
+                    <img src="Images/longmaxidress8.jpg" class="slider-image" alt="">
+
+                </div>
+
+                <div class="product-info">
+                    <div class="sale-badge" id="maxiSaleBadge">
+                        25% OFF
+                    </div>
+                    <button class="favorite-btn">
+                        ♡
+                    </button>
+                    <h3>
+                        Long Maxi Dresses
+                    </h3>
+                    <div class="product-description" id="maxiName">
+                        Bohemian Print Maxi Dress
+                    </div>
+                    <div class="product-rating" id="maxiRating">
+                        ★★★★★
+                    </div>
+                    <div class="product-price" id="maxiPrice">
+                        $44.99
+                    </div>
+                    <button class="add-cart-btn">
+                        Add To Cart
+                    </button>
+                </div>
+            </section>
+
+            <section class="product-category">
+                <div class="product-slider" id="summerDressSlider">
+                    <button class="slider-btn prev-btn">❮</button>
+                    <button class="slider-btn next-btn">❯</button>
+                    <img src="Images/summerdress1.jpg" class="slider-image" alt="">
+                    <img src="Images/summerdress2.jpg" class="slider-image" alt="">
+                    <img src="Images/summerdress3.jpg" class="slider-image" alt="">
+                    <img src="Images/summerdress4.jpg" class="slider-image" alt="">
+                    <img src="Images/summerdress5.jpg" class="slider-image" alt="">
+                    <img src="Images/summerdress6.jpg" class="slider-image" alt="">
+                    <img src="Images/summerdress7.jpg" class="slider-image" alt="">
+                    <img src="Images/summerdress8.jpg" class="slider-image" alt="">
+                    <img src="Images/summerdress9.jpg" class="slider-image" alt="">
+                </div>
+
+                <div class="product-info">
+                    <div class="sale-badge" id="summerSaleBadge">
+                    </div>
+                    <button class="favorite-btn">
+                        ♡
+                    </button>
+                    <h3>
+                        Summer Dresses
+                    </h3>
+                    <div class="product-description" id="summerName">
+                    </div>
+                    <div class="product-rating" id="summerRating">
+                    </div>
+                    <div class="product-price" id="summerPrice">
+                    </div>
+                    <button class="add-cart-btn">
+                        Add To Cart
+                    </button>
+                </div>
+            </section>
+
+            <section id="jackets" class="product-category">
+                <div class="product-slider" id="jacketSlider">
+                    <button class="slider-btn prev-btn">❮</button>
+                    <button class="slider-btn next-btn">❯</button>
+                    <img src="Images/jacket1.jpg" class="slider-image" alt="">
+                    <img src="Images/jacket2.jpg" class="slider-image" alt="">
+                    <img src="Images/jacket3.jpg" class="slider-image" alt="">
+                    <img src="Images/jacket4.jpg" class="slider-image" alt="">
+                    <img src="Images/jacket5.jpg" class="slider-image" alt="">
+                    <img src="Images/jacket6.jpg" class="slider-image" alt="">
+                    <img src="Images/jacket7.jpg" class="slider-image" alt="">
+                </div>
+
+                <div class="product-info">
+                    <div class="sale-badge" id="jacketSaleBadge">
+                    </div>
+                    <button class="favorite-btn">
+                        ♡
+                    </button>
+                    <h3>
+                        Women's Jackets
+                    </h3>
+                    <div class="product-description" id="jacketName">
+                    </div>
+                    <div class="product-rating" id="jacketRating">
+                    </div>
+                    <div class="product-price" id="jacketPrice">
+                    </div>
+                    <button class="add-cart-btn">
+                        Add To Cart
+                    </button>
+                </div>
+            </section>
+
+            <section id="jeans" class="product-category">
+                <div class="product-slider" id="jeansSlider">
+                    <button class="slider-btn prev-btn">❮</button>
+                    <button class="slider-btn next-btn">❯</button>
+                    <img src="Images/jeans1.jpg" class="slider-image" alt="">
+                    <img src="Images/jeans2.jpg" class="slider-image" alt="">
+                    <img src="Images/jeans3.jpg" class="slider-image" alt="">
+                    <img src="Images/jeans4.jpg" class="slider-image" alt="">
+                    <img src="Images/jeans5.jpg" class="slider-image" alt="">
+                </div>
+
+                <div class="product-info">
+                    <div class="sale-badge" id="jeansSaleBadge">
+                    </div>
+                    <button class="favorite-btn">
+                        ♡
+                    </button>
+                    <h3>
+                        Women's Jeans
+                    </h3>
+                    <div class="product-description" id="jeansName">
+                    </div>
+                    <div class="product-rating" id="jeansRating">
+                    </div>
+                    <div class="product-price" id="jeansPrice">
+                    </div>
+                    <button class="add-cart-btn">
+                        Add To Cart
+                    </button>
+                </div>
+            </section>
+
+            <section id="tops" class="product-category">
+                <div class="product-slider" id="topsSlider">
+                    <button class="slider-btn prev-btn">❮</button>
+                    <button class="slider-btn next-btn">❯</button>
+                    <img src="Images/womenstop1.jpg" class="slider-image" alt="">
+                    <img src="Images/womenstop2.jpg" class="slider-image" alt="">
+                    <img src="Images/womenstop3.jpg" class="slider-image" alt="">
+                    <img src="Images/womenstop4.jpg" class="slider-image" alt="">
+                    <img src="Images/womenstop5.jpg" class="slider-image" alt="">
+                </div>
+
+                <div class="product-info">
+                    <div class="sale-badge" id="topsSaleBadge">
+                    </div>
+                    <button class="favorite-btn">
+                        ♡
+                    </button>
+                    <h3>
+                        Women's Tops
+                    </h3>
+                    <div class="product-description" id="topsName">
+                    </div>
+                    <div class="product-rating" id="topsRating">
+                    </div>
+                    <div class="product-price" id="topsPrice">
+                    </div>
+                    <button class="add-cart-btn">
+                        Add To Cart
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-contact">
+            Super Clothes Warehouse •
+            344 Main St. Valencia, CA 91344 •
+            (555) 701-1234
+        </div>
+
+        <div class="footer-social">
+            <a href="mailto:info@superclotheswarehouse.com">
+                <i class="fa fa-envelope"></i>
+                Email
+            </a>
+
+            <a href="#">
+                <i class="fa fa-facebook"></i>
+                Facebook
+            </a>
+
+            <a href="#">
+                <i class="fa fa-instagram"></i>
+                Instagram
+            </a>
+        </div>
+
+        <div class="footer-copy">
+            © 2026 Super Clothes Warehouse.
+            All rights reserved.
+        </div>
+    </footer>
+
+    <div id="cartOverlay" class="cart-overlay">
+        <div class="cart-modal">
+            <button class="close-btn" onclick="closeCart()">
+                ×
+            </button>
+
+            <h2>
+                Shopping Cart
+            </h2>
+
+            <div id="cartItems">
+            </div>
+
+            <h3 id="cartTotal">
+                Total: $0.00
+            </h3>
+
+            <button id="checkoutBtn" class="checkout-btn" onclick="checkout()">
+                Checkout
+            </button>
+        </div>
     </div>
-
-    <div class="header-center">
-        <h2>Super Clothes Warehouse</h2>
-
-        <p>
-            Quality Women's Fashion • Great Prices • Fast Shipping
-        </p>
-
-        <nav class="main-nav">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="products.html">Products</a></li>
-                <li><a href="deals.html">Deals</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-    </div>
-
-    <div class="cart-section">
-        🛍️
-        <span class="cart-count">2</span>
-    </div>
-</header>
-
-<main id="main742">
-
-<h2>Women's Fashion Collection</h2>
-
-<section>
-
-<h3>Women's Floral Lace Top</h3>
-
-<img src="Images/Womens_Top.gif"
-alt="Women's Floral Lace Top"
-class="product-img">
-
-<p>
-Elegant floral lace top with soft detailing and a modern feminine fit.
-</p>
-
-</section>
-
-<section>
-
-<h3>Women's Long Maxi Dress</h3>
-
-<img src="Images/Womens_Dress.gif"
-alt="Women's Long Maxi Dress"
-class="product-img">
-
-<p>
-Flowy, comfortable maxi dress perfect for casual and formal occasions.
-</p>
-
-</section>
-
-<section>
-
-<h3>Women's Quilted Jacket</h3>
-
-<img src="Images/Womens_Jacket.gif"
-alt="Women's Quilted Jacket"
-class="product-img">
-
-<p>
-Classic quilted jacket with a modern tailored fit.
-</p>
-
-</section>
-
-<section>
-
-<h3>Women's Classic Blue Jeans</h3>
-
-<img src="Images/Womens_Product4.gif"
-alt="Women's Classic Blue Jeans"
-class="product-img">
-
-<p>
-Comfortable stretch denim jeans with a flattering fit.
-</p>
-
-</section>
-
-<section>
-
-<h3>Women's Summer Floral Dress</h3>
-
-<img src="Images/Womens_Product5.gif"
-alt="Women's Summer Floral Dress"
-class="product-img">
-
-<p>
-Lightweight floral summer dress perfect for warm weather.
-</p>
-
-</section>
-
-</main>
-
-<footer>
-<div class="footer-contact">
-Super Clothes Warehouse •
-344 Main St. Valencia, CA 91344 •
-(555) 701-1234
-</div>
-
-<div class="footer-social">
-<a href="mailto:info@superclotheswarehouse.com">
-<i class="fa fa-envelope"></i>
-Email
-</a>
-
-<a href="#">
-<i class="fa fa-facebook"></i>
-Facebook
-</a>
-
-<a href="#">
-<i class="fa fa-instagram"></i>
-Instagram
-</a>
-</div>
-
-<div class="footer-copy">
-© 2026 Super Clothes Warehouse.
-All rights reserved.
-</div>
-</footer>
 
 </body>
+
 </html>
