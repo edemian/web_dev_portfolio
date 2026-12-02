@@ -10,6 +10,11 @@ var cart =
         localStorage.getItem("cart")
     ) || [];
 
+var favorites =
+    JSON.parse(
+        localStorage.getItem("favorites")
+    ) || {};
+
 
 // ======================================
 // Trending
@@ -113,7 +118,7 @@ const maxiDressProducts = [
         sale: true,
         discount: "20% OFF"
     }
-    
+
 ];
 
 // ======================================
@@ -551,28 +556,69 @@ function checkForm502() {
     return false;
 }
 
+// ======================================
+// SEARCH PRODUCTS
+// ======================================
+
 function searchProducts() {
+
     let searchTerm =
         document
             .getElementById("searchInput")
             .value
-            .toLowerCase();
+            .toLowerCase()
+            .trim();
 
-    if (searchTerm.includes("top")) {
-        window.location.href =
-            "products.html";
+    // Trending
+    if (
+        searchTerm.includes("trending") ||
+        searchTerm.includes("trend") ||
+        searchTerm.includes("featured") ||
+        searchTerm.includes("popular")
+    ) {
+        window.location.href = "products.html#trending";
     }
-    else if (searchTerm.includes("dress")) {
-        window.location.href =
-            "products.html";
+
+    // Dresses
+    else if (
+        searchTerm.includes("dress") ||
+        searchTerm.includes("maxi") ||
+        searchTerm.includes("summer")
+    ) {
+        window.location.href = "products.html#dresses";
     }
-    else if (searchTerm.includes("jacket")) {
-        window.location.href =
-            "products.html";
+
+    // Jackets
+    else if (
+        searchTerm.includes("jacket") ||
+        searchTerm.includes("coat")
+    ) {
+        window.location.href = "products.html#jackets";
     }
+
+    // Jeans
+    else if (
+        searchTerm.includes("jeans") ||
+        searchTerm.includes("jean") ||
+        searchTerm.includes("denim")
+    ) {
+        window.location.href = "products.html#jeans";
+    }
+
+    // Tops
+    else if (
+        searchTerm.includes("top") ||
+        searchTerm.includes("tops") ||
+        searchTerm.includes("shirt") ||
+        searchTerm.includes("blouse") ||
+        searchTerm.includes("hoodie")
+    ) {
+        window.location.href = "products.html#tops";
+    }
+
     else {
-        alert(
-            "Sorry, no matching products found."
+        showNotification(
+            "❌ No matching products found"
         );
     }
 }
@@ -582,10 +628,25 @@ function searchProducts() {
 // ======================================
 
 function addProductToCart(productName, price) {
-    cart.push({
-        name: productName,
-        price: price
-    });
+
+    let existingItem =
+        cart.find(function (item) {
+            return item.name === productName;
+        });
+
+    if (existingItem) {
+
+        existingItem.quantity++;
+
+    } else {
+
+        cart.push({
+            name: productName,
+            price: price,
+            quantity: 1
+        });
+
+    }
 
     localStorage.setItem(
         "cart",
@@ -594,9 +655,8 @@ function addProductToCart(productName, price) {
 
     updateCartCount();
 
-    alert(
-        productName +
-        " added to cart!"
+    showNotification(
+        "Item added to cart!"
     );
 }
 
@@ -854,21 +914,7 @@ function initSlider(sliderId) {
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    let hearts =
-        document.querySelectorAll(".favorite-btn");
-
-    hearts.forEach(function (heart) {
-        heart.addEventListener("click", function () {
-            this.classList.toggle("active");
-
-            if (this.classList.contains("active")) {
-                this.innerHTML = "❤";
-            }
-            else {
-                this.innerHTML = "♡";
-            }
-        });
-    });
+    initializeFavoriteButtons();
 
     initSlider("trendingSlider");
     initSlider("maxiDressSlider");
@@ -880,6 +926,30 @@ document.addEventListener("DOMContentLoaded", function () {
     initializeCartButtons();
 
     generateDealsPage();
+
+    loadCheckoutPage();
+
+    let searchInputs =
+        document.querySelectorAll("#searchInput");
+
+    searchInputs.forEach(function (searchInput) {
+
+        searchInput.addEventListener(
+            "keypress",
+            function (event) {
+
+                if (event.key === "Enter") {
+
+                    event.preventDefault();
+                    searchProducts();
+
+                }
+
+            }
+        );
+
+    });
+
 });
 
 function updateCategoryInfo(
@@ -894,6 +964,18 @@ function updateCategoryInfo(
 
     document.getElementById(nameId).innerHTML =
         product.name;
+
+    let category =
+        document.getElementById(nameId)
+            .closest(".product-category");
+
+    let favoriteButton =
+        category.querySelector(".favorite-btn");
+
+    updateFavoriteButton(
+        favoriteButton,
+        product.name
+    );
 
     document.getElementById(ratingId).innerHTML =
         product.rating;
@@ -921,6 +1003,18 @@ function updateMaxiDressInfo(index) {
     document.getElementById("maxiName")
         .innerHTML =
         product.name;
+
+    let category =
+        document.getElementById("maxiName")
+            .closest(".product-category");
+
+    let favoriteButton =
+        category.querySelector(".favorite-btn");
+
+    updateFavoriteButton(
+        favoriteButton,
+        product.name
+    );
 
     document.getElementById("maxiPrice")
         .innerHTML =
@@ -995,6 +1089,7 @@ function closeCart() {
 }
 
 function renderCart() {
+
     let cartItems =
         document.getElementById(
             "cartItems"
@@ -1004,6 +1099,7 @@ function renderCart() {
     let html = "";
 
     if (cart.length === 0) {
+
         cartItems.innerHTML =
             `
         <div class="empty-cart">
@@ -1013,7 +1109,7 @@ function renderCart() {
                 our latest fashion collection.
             </p>
         </div>
-    `;
+        `;
 
         document.getElementById(
             "cartTotal"
@@ -1024,22 +1120,60 @@ function renderCart() {
     }
 
     cart.forEach(function (item, index) {
-        total += item.price;
+
+        let quantity =
+            item.quantity || 1;
+
+        let lineTotal =
+            item.price * quantity;
+
+        total += lineTotal;
 
         html += `
         <div class="cart-item">
 
             <div>
-                <strong>${item.name}</strong>
+
+                <strong>
+                    ${item.name}
+                </strong>
+
                 <br>
+
+                Price:
                 $${item.price.toFixed(2)}
+
+                <br><br>
+
+                <button
+                    onclick="decreaseQuantity(${index})">
+                    −
+                </button>
+
+                <strong>
+                    ${quantity}
+                </strong>
+
+                <button
+                    onclick="increaseQuantity(${index})">
+                    +
+                </button>
+
+                <br><br>
+
+                Line Total:
+                $${lineTotal.toFixed(2)}
+
             </div>
 
             <button
                 class="remove-btn"
                 onclick="removeCartItem(${index})">
+
                 Remove
+
             </button>
+
         </div>
         `;
     });
@@ -1054,7 +1188,48 @@ function renderCart() {
 }
 
 function removeCartItem(index) {
+
+    let removedItem =
+        cart[index].name;
+
     cart.splice(index, 1);
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    updateCartCount();
+
+    renderCart();
+
+    showNotification(
+        "🗑️ " +
+        removedItem +
+        " removed from cart"
+    );
+}
+
+function increaseQuantity(index) {
+
+    cart[index].quantity++;
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    renderCart();
+}
+
+function decreaseQuantity(index) {
+
+    cart[index].quantity--;
+
+    if (cart[index].quantity <= 0) {
+
+        cart.splice(index, 1);
+    }
 
     localStorage.setItem(
         "cart",
@@ -1067,17 +1242,197 @@ function removeCartItem(index) {
 }
 
 function checkout() {
+
     if (cart.length === 0) {
-        alert(
-            "Your shopping cart is empty."
+
+        showNotification(
+            "🛒 Your shopping cart is empty"
         );
 
         return;
     }
 
-    alert(
-        "Thank you for shopping at Super Clothes Warehouse!\n\nYour order has been successfully placed."
-    );
+    if (
+        !window.location.pathname.includes("checkout.html")
+    ) {
+        window.location.href = "checkout.html";
+    }
+}
+
+function loadCheckoutPage() {
+
+    let summary =
+        document.getElementById(
+            "checkoutSummary"
+        );
+
+    if (!summary) {
+        return;
+    }
+
+    let html = "";
+    let total = 0;
+
+    cart.forEach(function (item) {
+
+        let quantity =
+            item.quantity || 1;
+
+        let lineTotal =
+            item.price * quantity;
+
+        total += lineTotal;
+
+        html += `
+            <div style="
+                margin-bottom:20px;
+                padding-bottom:20px;
+                border-bottom:1px solid #ddd;
+            ">
+
+                <strong>
+                    ${item.name}
+                </strong>
+
+                <br>
+
+                Quantity:
+                ${quantity}
+
+                <br>
+
+                Price:
+                $${item.price.toFixed(2)}
+
+                <br>
+
+                Line Total:
+                $${lineTotal.toFixed(2)}
+
+            </div>
+        `;
+    });
+
+    html += `
+        <h2>
+            Order Total:
+            $${total.toFixed(2)}
+        </h2>
+    `;
+
+    summary.innerHTML = html;
+}
+
+function placeOrder(event) {
+
+    event.preventDefault();
+
+    let firstName =
+        document.getElementById(
+            "checkoutFirstName"
+        ).value.trim();
+
+    let lastName =
+        document.getElementById(
+            "checkoutLastName"
+        ).value.trim();
+
+    let email =
+        document.getElementById(
+            "checkoutEmail"
+        ).value.trim();
+
+    let address =
+        document.getElementById(
+            "checkoutAddress"
+        ).value.trim();
+
+    if (
+        firstName === "" ||
+        lastName === "" ||
+        email === "" ||
+        address === ""
+    ) {
+
+        showNotification(
+            "❌ Please complete all required customer information."
+        );
+
+        return;
+    }
+
+    let total = 0;
+
+    cart.forEach(function (item) {
+
+        total +=
+            item.price *
+            (item.quantity || 1);
+
+    });
+
+    let orderSummary = "";
+
+    cart.forEach(function (item) {
+
+        let quantity =
+            item.quantity || 1;
+
+        orderSummary += `
+            <p>
+                • ${item.name} × ${quantity}
+            </p>
+        `;
+    });
+
+    document.getElementById(
+        "main742"
+    ).innerHTML = `
+    <div class="thank-you-box">
+
+        <h2>
+            ✅ Thank You!
+        </h2>
+
+        <p>
+            Your order has been placed successfully.
+        </p>
+
+        <br>
+
+        <div class="order-summary-box">
+
+            <h3>
+                Order Summary
+            </h3>
+
+            ${orderSummary}
+
+        </div>
+
+        <br>
+
+        <h3>
+            Order Total:
+            $${total.toFixed(2)}
+        </h3>
+
+        <br>
+
+        <p>
+            Thank you for shopping at
+            Super Clothes Warehouse. Your order is on its way.
+        </p>
+
+        <br>
+
+        <a href="deals.html"
+            class="deals-button">
+            View Hot Deals
+        </a>
+
+    </div>
+`;
 
     cart = [];
 
@@ -1087,14 +1442,36 @@ function checkout() {
     );
 
     updateCartCount();
-
-    renderCart();
-
-    closeCart();
 }
 
-function calculateOriginalPrice(product)
-{
+function showNotification(message) {
+
+    let notification =
+        document.getElementById(
+            "notification"
+        );
+
+    if (!notification) {
+        return;
+    }
+
+    notification.innerHTML = message;
+
+    notification.classList.add(
+        "show"
+    );
+
+    setTimeout(function () {
+
+        notification.classList.remove(
+            "show"
+        );
+
+    }, 3000);
+
+}
+
+function calculateOriginalPrice(product) {
     let discount =
         parseInt(product.discount);
 
@@ -1102,6 +1479,69 @@ function calculateOriginalPrice(product)
         product.price /
         (1 - discount / 100)
     );
+}
+
+function initializeFavoriteButtons() {
+
+    let hearts =
+        document.querySelectorAll(".favorite-btn");
+
+    hearts.forEach(function (heart) {
+
+        heart.addEventListener("click", function () {
+
+            let category =
+                this.closest(".product-category");
+
+            let productName =
+                category.querySelector(
+                    ".product-description"
+                ).innerText;
+
+            favorites[productName] =
+                !favorites[productName];
+
+            localStorage.setItem(
+                "favorites",
+                JSON.stringify(favorites)
+            );
+
+            updateFavoriteButton(
+                this,
+                productName
+            );
+        });
+
+        let category =
+            heart.closest(".product-category");
+
+        let productName =
+            category.querySelector(
+                ".product-description"
+            ).innerText;
+
+        updateFavoriteButton(
+            heart,
+            productName
+        );
+    });
+}
+
+function updateFavoriteButton(
+    button,
+    productName
+) {
+
+    if (favorites[productName]) {
+
+        button.classList.add("active");
+        button.innerHTML = "❤";
+
+    } else {
+
+        button.classList.remove("active");
+        button.innerHTML = "♡";
+    }
 }
 
 function generateDealsPage() {

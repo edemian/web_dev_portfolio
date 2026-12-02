@@ -24,7 +24,7 @@
         </div>
 
         <div class="header-center">
-            <h2>Super Clothes Warehouse</h2>
+            <h1>Super Clothes Warehouse</h1>
 
             <p>
                 Quality Women's Fashion • Great Prices • Fast Shipping
@@ -38,6 +38,14 @@
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search products...">
+
+                <button class="search-btn" onclick="searchProducts()">
+                    <i class="fa fa-search"></i>
+                </button>
+            </div>
         </div>
 
         <div class="cart-section" onclick="openCart()">
@@ -133,6 +141,8 @@
             </button>
         </div>
     </div>
+
+    <div id="notification" class="notification"></div>
 
 </body>
 
