@@ -1,4 +1,3 @@
-
 /* -- Eglal Demian -- */
 
 * {
@@ -493,7 +492,6 @@ footer {
     font-size: 22px;
     line-height: 1.7;
     margin-bottom: 18px;
-    overflow-wrap: break-word;
 }
 
 .contact-info strong {
@@ -1311,7 +1309,7 @@ footer {
 .sale-button {
     display: inline-block;
     padding: 18px 35px;
-    background: #c79b52; 
+    background: #c79b52;
     color: white;
     text-decoration: none;
     font-size: 20px;
@@ -1461,6 +1459,26 @@ footer {
 
 /* Tablet layout adjustments (Smaller laptops, Landscape tablets, Large tablets)*/
 
+@media (max-width: 1200px) {
+    .contact-container {
+        flex-direction: column;
+    }
+
+    .collection-card {
+        min-width: 0;
+        max-width: none;
+    }
+
+    .collection-gallery {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        max-width: 900px;
+        margin: 30px auto;
+        justify-content: center;
+    }
+}
+
 @media (max-width: 992px) {
 
     .products-grid {
@@ -1475,10 +1493,6 @@ footer {
     .sale-section {
         width: 100%;
         max-width: 100%;
-    }
-
-    .contact-container {
-        flex-direction: column;
     }
 
     .form-row {
@@ -1729,5 +1743,14 @@ footer {
 
     .header-center h1 {
         font-size: 28px;
+    }
+
+    .collection-gallery {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+    }
+
+    .collection-card {
+        width: 100%;
     }
 }
