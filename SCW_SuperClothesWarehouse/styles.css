@@ -1371,6 +1371,8 @@ footer {
 
 .count-box small {
     font-size: clamp(11px, 1.2vw, 18px);
+    margin-top: -5px;
+    line-height: 1.5;
 }
 
 /* =========================
