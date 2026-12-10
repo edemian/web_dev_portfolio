@@ -1,3 +1,6 @@
+
+/* -- Eglal Demian -- */
+
 * {
     margin: 0;
     padding: 0;
@@ -89,10 +92,14 @@ body {
     color: white;
     font-weight: bold;
     transition: .3s;
+    display: inline-block;
+    transition: all .3s ease;
 }
 
 .main-nav a:hover {
-    color: #d9dbe0;
+    color: #d4a24c;
+    transform: scale(1.2);
+
 }
 
 .cart-count {
@@ -320,6 +327,12 @@ button:hover {
 
 .deal-buttons button {
     margin: 5px;
+    transition: all .3s ease;
+}
+
+.deal-buttons button:hover {
+    background: #d82929;
+    transform: scale(1.2);
 }
 
 .deal-card {
@@ -410,6 +423,7 @@ button:hover {
     font-weight: bold;
     line-height: 1;
     cursor: pointer;
+    transition: all .3s ease;
 }
 
 .close-btn:hover {
@@ -440,6 +454,13 @@ footer {
     color: #3c6382;
     text-decoration: none;
     margin: 0 10px;
+    display: inline-block;
+    transition: all .3s ease;
+}
+
+.footer-social a:hover {
+    color: #a67c00;
+    transform: scale(1.2);
 }
 
 .footer-copy {
@@ -462,6 +483,23 @@ footer {
     box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
 }
 
+.contact-info h3 {
+    font-size: 34px;
+    color: #0a3d62;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    font-size: 22px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.contact-info strong {
+    font-size: 25px;
+    color: #0a3d62;
+}
+
 .contact-form {
     flex: 2;
     min-width: 350px;
@@ -473,18 +511,34 @@ footer {
 }
 
 .contact-form label {
+    font-size: 25px;
     font-weight: bold;
     margin-top: 15px;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
+    color: #0a3d62;
 }
 
 .contact-form input,
 .contact-form textarea {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 16px;
     width: 100%;
+    padding: 18px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all .3s ease;
+}
+
+.contact-form input:hover,
+.contact-form textarea:hover {
+    border-color: #a67c00;
+    box-shadow: 0 0 0 2px rgba(166, 124, 0, .25);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #0a3d62;
+    box-shadow: 0 0 8px rgba(10, 61, 98, .15);
 }
 
 .contact-form textarea {
@@ -492,20 +546,31 @@ footer {
 }
 
 .contact-form button {
-    margin-top: 20px;
-    width: 220px;
+    margin-top: 25px;
+    width: 100%;
     background: #0a3d62;
     color: white;
-    padding: 14px;
+    padding: 18px;
     border: none;
-    border-radius: 6px;
-    font-size: 16px;
+    border-radius: 8px;
+    font-size: 24px;
+    font-weight: bold;
     cursor: pointer;
+    transition: .3s;
 }
 
 .contact-form button:hover {
-    background: #3c6382;
-    transform: translateY(-2px);
+    background: #a67c00;
+    transform: scale(1.02);
+}
+
+.return-home-btn {
+    background: #0a3d62;
+    font-size: 22px;
+}
+
+.return-home-btn:hover {
+    background: #a67c00;
 }
 
 #main742 h2 {
@@ -621,17 +686,6 @@ footer {
     display: block;
 }
 
-.product-category {
-    margin-bottom: 60px;
-}
-
-.product-category h3 {
-    font-size: 36px;
-    color: #0a3d62;
-    margin-bottom: 20px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, .15);
-}
-
 .product-gallery {
     display: flex;
     gap: 20px;
@@ -725,6 +779,7 @@ footer {
 }
 
 .product-category {
+    margin-bottom: 60px;
     width: 100%;
     max-width: 450px;
     justify-self: center;
@@ -765,13 +820,14 @@ footer {
 .collection-links a {
     text-decoration: none;
     color: #0a3d62;
-    font-size: 26px;
+    font-size: clamp(20px, 2vw, 26px);
     font-weight: 600;
-    transition: .3s;
+    transition: all .3s ease;
 }
 
 .collection-links a:hover {
     color: #c79b52;
+    transform: scale(1.08);
 }
 
 .collection-section {
@@ -860,6 +916,7 @@ footer {
     border-radius: 6px;
     font-size: 18px;
     font-weight: bold;
+    transition: all .3s ease;
 }
 
 .add-cart-btn:hover {
@@ -912,6 +969,7 @@ footer {
     padding: 8px 12px;
     border-radius: 5px;
     cursor: pointer;
+    transition: all .3s ease;
 }
 
 .remove-btn:hover {
@@ -1019,11 +1077,12 @@ footer {
     width: 80%;
     font-size: 20px;
     font-weight: bold;
+    transition: all .3s ease;
 }
 
 .deal-product-card button:hover {
     background: #a67c00;
-    transform: scale(1.14);
+    transform: scale(1.03);
 }
 
 .old-price {
@@ -1084,11 +1143,12 @@ footer {
     border-radius: 6px;
     transition: .3s;
     width: 400px;
+    transition: all .3s ease;
 }
 
 .deals-button:hover {
-    background: #a67c00;
-    transform: scale(1.3);
+    background: #d82929;
+    transform: scale(1.1);
 }
 
 /* =========================
@@ -1132,12 +1192,28 @@ footer {
 
 }
 
+.required {
+    color: rgb(203, 11, 11);
+}
+
 .form-group input,
 .form-group textarea {
     padding: 18px;
-    border: 1px solid #ccc;
+    border: 2px solid #ccc;
     border-radius: 8px;
     font-size: 16px;
+    transition: all .3s ease;
+}
+
+.form-group input:placeholder-shown,
+.form-group textarea:placeholder-shown {
+    border-color: #a67c00;
+}
+
+.form-group input:hover,
+.form-group textarea:hover {
+    border-color: #a67c00;
+    box-shadow: 0 0 0 2px rgba(166, 124, 0, .25);
 }
 
 .form-group input:focus,
@@ -1163,7 +1239,7 @@ footer {
 
 .checkout-card button:hover {
     background: #a67c00;
-    transform: scale(1.08);
+    transform: scale(1.03);
 }
 
 .checkout-card h2 {
@@ -1253,13 +1329,13 @@ footer {
 
 .sale-overlay h2 {
     color: black;
-    font-size: 38px;
+    font-size: clamp(1.4rem, 2.4vw, 2.4rem);
     margin-bottom: 10px;
 }
 
 .sale-overlay p {
     color: black;
-    font-size: 22px;
+    font-size: clamp(1rem, 2vw, 1.4rem);
     margin-bottom: 25px;
     font-weight: 600;
 }
@@ -1271,8 +1347,8 @@ footer {
 }
 
 .count-box {
-    width: 75px;
-    height: 75px;
+    width: clamp(50px, 4.5vw, 75px);
+    height: clamp(50px, 4.5vw, 75px);
     background: white;
     display: flex;
     flex-direction: column;
@@ -1282,19 +1358,96 @@ footer {
 }
 
 .count-box span {
-    font-size: 28px;
+    font-size: clamp(18px, 2vw, 28px);
     font-weight: bold;
 }
 
 .count-box small {
-    font-size: 18px;
+    font-size: clamp(11px, 1.2vw, 18px);
+}
+
+/* =========================
+   NEWSLETTER SECTION
+========================= */
+
+.newsletter-section {
+    background: white;
+    text-align: center;
+    padding: 60px 20px;
+    margin: 50px auto;
+    max-width: 1000px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+}
+
+.newsletter-section h2 {
+    font-size: 55px;
+    color: #0a3d62;
+    margin-bottom: 5px;
+    text-shadow:
+        2px 2px 0 rgba(255, 255, 255, .5),
+        4px 4px 8px rgba(0, 0, 0, .15);
+}
+
+.newsletter-section p {
+    font-size: 28px;
+    max-width: 850px;
+    margin: 0 auto 25px;
+}
+
+.newsletter-form {
+    max-width: 700px;
+    margin: auto;
+}
+
+.newsletter-form .form-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.newsletter-form .form-group input,
+.newsletter-form button {
+    width: clamp(250px, 80%, 700px);
+    margin: 0 auto;
+}
+
+.newsletter-form input:focus {
+    outline: none;
+    border-color: #0a3d62;
+    box-shadow: 0 0 8px rgba(10, 61, 98, .15);
+}
+
+.newsletter-form button {
+    background: #0a3d62;
+    color: white;
+    padding: 18px;
+    font-size: 32px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    transition: .3s;
+    margin-top: 20px;
+}
+
+.newsletter-form button:hover {
+    background: #a67c00;
+    transform: scale(1.03);
+}
+
+.newsletter-form .form-group label {
+    font-size: 30px;
+    width: clamp(250px, 80%, 700px);
+    text-align: left;
 }
 
 /* =========================
    RESPONSIVE DESIGN
 ========================= */
 
-/* Tablets */
+/* Tablet layout adjustments (Smaller laptops, Landscape tablets, Large tablets)*/
+
 @media (max-width: 992px) {
 
     .products-grid {
@@ -1318,9 +1471,14 @@ footer {
     .form-row {
         flex-direction: column;
     }
+
+    .sale-overlay {
+        left: 20px;
+    }
 }
 
-/* Phones */
+/* Tablet/mobile transition (Portrait tablets, Large phones, Medium phones)*/
+
 @media (max-width: 768px) {
 
     .store-header {
@@ -1333,6 +1491,16 @@ footer {
     .cart-section {
         width: 100%;
         border: none;
+    }
+
+    .cart-section {
+        width: auto;
+        min-width: auto;
+    }
+
+    .cart-count {
+        right: -12px;
+        top: 0;
     }
 
     .main-nav ul {
@@ -1352,6 +1520,7 @@ footer {
         position: static;
         transform: none;
         width: 100%;
+        max-width: 320px;
         margin-top: 20px;
         text-align: center;
     }
@@ -1365,9 +1534,40 @@ footer {
     }
 
     .sale-overlay {
+
         position: static;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
         padding: 20px;
         text-align: center;
+    }
+
+    .sale-button {
+        width: auto;
+        min-width: 180px;
+    }
+
+    .countdown-container {
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .sale-image {
+        max-height: 320px;
+        object-fit: cover;
+    }
+
+    .sale-section {
+        display: flex;
+        justify-content: center;
+    }
+
+    .sale-promo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
     }
 
     .read-more {
@@ -1375,11 +1575,6 @@ footer {
         width: fit-content;
         margin: 0 auto 10px auto;
         transform: translateX(-85px);
-    }
-
-    .countdown-container {
-        justify-content: center;
-        flex-wrap: wrap;
     }
 
     .collection-section h2 {
@@ -1435,18 +1630,8 @@ footer {
         max-width: 280px;
     }
 
-    .featured-text {
-        width: 100%;
-        max-width: 320px;
-        text-align: center;
-    }
-
     .featured-text p {
         font-size: 18px;
-    }
-
-    .hero-title-row {
-        justify-content: center;
     }
 
     .hero-line {
@@ -1503,6 +1688,33 @@ footer {
         margin: 20px auto;
     }
 
+    .newsletter-section h2 {
+        font-size: 32px;
+    }
 
+    .newsletter-section p {
+        font-size: 18px;
+    }
 
+    .newsletter-form {
+        text-align: center;
+    }
+
+    .newsletter-form .form-group {
+        width: 100%;
+    }
+
+}
+
+/* Small Phones */
+
+@media (max-width: 650px) {
+
+    .hero-buttons {
+        margin-top: 0;
+    }
+
+    .header-center h1 {
+        font-size: 28px;
+    }
 }

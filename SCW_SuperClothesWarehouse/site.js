@@ -1,4 +1,6 @@
 
+// -- Eglal Demian --
+
 // ======================================
 // GLOBAL VARIABLES
 // ======================================
@@ -351,125 +353,168 @@ const topsProducts = [
 // ======================================
 
 function popupAd770() {
+
     let adHTML = "";
 
     if (adNumber === 1) {
+
         adHTML = `
         <div style="
-            background:#efadb7;
-            border-radius:15px;
-            box-shadow:0 8px 25px rgba(0,0,0,.25);
-            width:550px;
-            height:320px;
-            padding:40px;
-        ">
-            <h2 style="color:#b00062;">
-                Spring Lace Collection
-            </h2>
-
-            <p>
-            Fresh, elegant lace tops for the new season.
-            </p>
-
-            <p style="
-                color:#b00062;
-                font-size:22px;
-                font-weight:bold;
-            ">
-            30% OFF During the Holiday Season!
-            </p>
-
-            <p>
-            While supplies last.
-            </p>
-
-            <h3>
-            Shop Women's Tops Today!
-            </h3>
-        </div>
-        `;
-    }
-    else if (adNumber === 2) {
-        adHTML = `
-        <div style="
-            background:#c9c4e8;
-            border-radius:15px;
-            box-shadow:0 8px 25px rgba(0,0,0,.25);
-            width:550px;
-            height:320px;
-            padding:40px;
-        ">
-            <h2 style="color:#4a148c;">
-                Maxi Dress Sale
-            </h2>
-
-            <p>
-            Comfortable, flowy dresses perfect for any occasion.
-            </p>
-
-            <p style="
-                color:#4a148c;
-                font-size:22px;
-                font-weight:bold;
-            ">
-            40% OFF Select Styles!
-            </p>
-
-            <p>
-            Holiday savings available while supplies last.
-            </p>
-
-            <h3>
-            New Colors Just Arrived!
-            </h3>
-        </div>
-        `;
-    }
-    else {
-        adHTML = `
-        <div style="
-            width:450px;
-            height:450px;
-            margin:auto;
-            background:#9ad7d7;
-            border-radius:50%;
-            box-shadow:0 8px 25px rgba(0,0,0,.25);
-
-            display:flex;
-            flex-direction:column;
-            justify-content:center;
-            align-items:center;
+            background:linear-gradient(135deg,#fff5f7,#ffe3ea);
+            border-radius:20px;
+            padding:28px;
+            max-width:500px;
             text-align:center;
+            box-shadow:0 15px 35px rgba(0,0,0,.2);
         ">
+            <span style="
+                background:#e63946;
+                color:white;
+                padding:8px 15px;
+                border-radius:20px;
+                font-size:14px;
+                font-weight:bold;
+            ">
+                LIMITED OFFER
+            </span>
+
+            <h2 style="
+                color:#b03060;
+                margin:15px 0;
+                font-size:clamp(26px,4vw,30px);
+                line-height:1.1;
+            ">
+                Rose Garden Wrap Blouse
+            </h2>
+
+            <p style="
+                font-size:20px;
+                color:#555;
+                margin:15px 0;
+            ">
+                Elegant floral styling for everyday fashion.
+            </p>
+
+            <div style="
+                font-size:40px;
+                font-weight:bold;
+                color:#e63946;
+                margin:20px 0;
+            ">
+                15% OFF
+            </div>
+
+            <p style="font-size:18px;">
+                Exclusive online savings while supplies last.
+            </p>
+        </div>
+        `;
+
+    } else if (adNumber === 2) {
+
+        adHTML = `
+        <div style="
+            background:linear-gradient(135deg,#f4efff,#e7dcff);
+            border-radius:20px;
+            padding:28px;
+            max-width:500px;
+            text-align:center;
+            box-shadow:0 15px 35px rgba(0,0,0,.2);
+        ">
+            <span style="
+                background:#6a0dad;
+                color:white;
+                padding:8px 15px;
+                border-radius:20px;
+                font-size:14px;
+                font-weight:bold;
+            ">
+                BEST SELLER
+            </span>
+
+            <h2 style="
+                color:#4a148c;
+                margin:15px 0;
+                font-size:clamp(26px,4vw,30px);
+                line-height:1.1;
+            ">
+                Midnight Elegance Maxi Dress
+            </h2>
+
+            <p style="
+                font-size:20px;
+                color:#555;
+                margin:15px 0;
+            ">
+                Sophisticated style for special occasions.
+            </p>
+
+            <div style="
+                font-size:40px;
+                font-weight:bold;
+                color:#6a0dad;
+                margin:20px 0;
+            ">
+                40% OFF
+            </div>
+
+            <p style="font-size:18px;">
+                One of our biggest fashion deals this season.
+            </p>
+        </div>
+        `;
+
+    } else {
+
+        adHTML = `
+        <div style="
+            background:linear-gradient(135deg,#ebfcfd,#d9f3f5);
+            border-radius:20px;
+            padding:28px;
+            max-width:500px;
+            text-align:center;
+            box-shadow:0 15px 35px rgba(0,0,0,.2);
+        ">
+            <span style="
+                background:#0a7c86;
+                color:white;
+                padding:8px 15px;
+                border-radius:20px;
+                font-size:14px;
+                font-weight:bold;
+            ">
+                WINTER CLEARANCE
+            </span>
+
             <h2 style="
                 color:#005b7f;
-                font-size:40px;
+                margin:15px 0;
+                font-size:clamp(26px,4vw,30px);
+                line-height:1.1;
             ">
-                Winter Jackets
+                Arctic Hooded Puffer Coat
             </h2>
 
-            <p>
-            Warm, stylish quilted jackets for cold days.
-            </p>
-            
             <p style="
-                color:#005b7f;
-                font-size:22px;
+                font-size:20px;
+                color:#555;
+                margin:15px 0;
+            ">
+                Stay warm while looking stylish.
+            </p>
+
+            <div style="
+                font-size:40px;
                 font-weight:bold;
-            ">
-            50% OFF Winter Clearance!
-            </p>
-
-            <p>
-            During the holiday season while supplies last.
-            </p>
-
-            <h3 style="
-                font-size:30px;
                 color:#005b7f;
+                margin:20px 0;
             ">
-                Stay Warm — Shop Now!
-            </h3>
+                35% OFF
+            </div>
+
+            <p style="font-size:18px;">
+                Limited stock remaining.
+            </p>
         </div>
         `;
     }
@@ -480,9 +525,8 @@ function popupAd770() {
                 onclick="closeAd770()">
             ×
         </button>
-
         ${adHTML}
-    `;
+        `;
 
     document.getElementById("adOverlay").style.display =
         "flex";
@@ -504,33 +548,6 @@ function closeAd770() {
 // ======================================
 
 function checkForm502() {
-    let form =
-        document.customerform;
-
-    let missing = [];
-
-    if (form.firstname.value.trim() === "")
-        missing.push("First Name");
-
-    if (form.lastname.value.trim() === "")
-        missing.push("Last Name");
-
-    if (form.emailaddr.value.trim() === "")
-        missing.push("Email Address");
-
-    if (form.subject.value.trim() === "")
-        missing.push("Subject");
-
-    if (form.comments.value.trim() === "")
-        missing.push("Comments");
-
-    if (missing.length > 0) {
-        alert(
-            "Please complete:\n\n" +
-            missing.join("\n")
-        );
-        return false;
-    }
 
     document.getElementById("main742").innerHTML =
         `
@@ -546,7 +563,7 @@ function checkForm502() {
         <br>
 
         <a href="index.html"
-            class="hero-button">
+            class="hero-button return-home-btn">
             Return Home
         </a>
 
@@ -1099,9 +1116,7 @@ function renderCart() {
     let html = "";
 
     if (cart.length === 0) {
-
-        cartItems.innerHTML =
-            `
+        cartItems.innerHTML = `
         <div class="empty-cart">
             <h3>Your Cart Is Empty</h3>
             <p>
@@ -1109,12 +1124,26 @@ function renderCart() {
                 our latest fashion collection.
             </p>
         </div>
-        `;
+    `;
 
         document.getElementById(
             "cartTotal"
         ).innerHTML =
             "Total: $0.00";
+
+        let checkoutBtn =
+            document.getElementById(
+                "checkoutBtn"
+            );
+
+        checkoutBtn.innerHTML =
+            "Continue Shopping";
+
+        checkoutBtn.onclick =
+            function () {
+                window.location.href =
+                    "products.html";
+            };
 
         return;
     }
@@ -1177,6 +1206,17 @@ function renderCart() {
         </div>
         `;
     });
+
+    let checkoutBtn =
+        document.getElementById(
+            "checkoutBtn"
+        );
+
+    checkoutBtn.innerHTML =
+        "Checkout";
+
+    checkoutBtn.onclick =
+        checkout;
 
     cartItems.innerHTML = html;
 
@@ -1327,40 +1367,6 @@ function placeOrder(event) {
 
     event.preventDefault();
 
-    let firstName =
-        document.getElementById(
-            "checkoutFirstName"
-        ).value.trim();
-
-    let lastName =
-        document.getElementById(
-            "checkoutLastName"
-        ).value.trim();
-
-    let email =
-        document.getElementById(
-            "checkoutEmail"
-        ).value.trim();
-
-    let address =
-        document.getElementById(
-            "checkoutAddress"
-        ).value.trim();
-
-    if (
-        firstName === "" ||
-        lastName === "" ||
-        email === "" ||
-        address === ""
-    ) {
-
-        showNotification(
-            "❌ Please complete all required customer information."
-        );
-
-        return;
-    }
-
     let total = 0;
 
     cart.forEach(function (item) {
@@ -1383,56 +1389,57 @@ function placeOrder(event) {
                 • ${item.name} × ${quantity}
             </p>
         `;
+
     });
 
     document.getElementById(
         "main742"
     ).innerHTML = `
-    <div class="thank-you-box">
+        <div class="thank-you-box">
 
-        <h2>
-            ✅ Thank You!
-        </h2>
+            <h2>
+                ✅ Thank You!
+            </h2>
 
-        <p>
-            Your order has been placed successfully.
-        </p>
+            <p>
+                Your order has been placed successfully.
+            </p>
 
-        <br>
+            <br>
 
-        <div class="order-summary-box">
+            <div class="order-summary-box">
+
+                <h3>
+                    Order Summary
+                </h3>
+
+                ${orderSummary}
+
+            </div>
+
+            <br>
 
             <h3>
-                Order Summary
+                Order Total:
+                $${total.toFixed(2)}
             </h3>
 
-            ${orderSummary}
+            <br>
+
+            <p>
+                Thank you for shopping at
+                Super Clothes Warehouse. Your order is on its way.
+            </p>
+
+            <br>
+
+            <a href="deals.html"
+                class="deals-button">
+                View Hot Deals
+            </a>
 
         </div>
-
-        <br>
-
-        <h3>
-            Order Total:
-            $${total.toFixed(2)}
-        </h3>
-
-        <br>
-
-        <p>
-            Thank you for shopping at
-            Super Clothes Warehouse. Your order is on its way.
-        </p>
-
-        <br>
-
-        <a href="deals.html"
-            class="deals-button">
-            View Hot Deals
-        </a>
-
-    </div>
-`;
+    `;
 
     cart = [];
 
@@ -1442,6 +1449,7 @@ function placeOrder(event) {
     );
 
     updateCartCount();
+
 }
 
 function showNotification(message) {
