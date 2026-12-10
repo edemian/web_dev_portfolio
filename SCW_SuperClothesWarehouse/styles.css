@@ -1,3 +1,4 @@
+
 /* -- Eglal Demian -- */
 
 * {
@@ -492,6 +493,7 @@ footer {
     font-size: 22px;
     line-height: 1.7;
     margin-bottom: 18px;
+    overflow-wrap: break-word;
 }
 
 .contact-info strong {
@@ -1309,7 +1311,7 @@ footer {
 .sale-button {
     display: inline-block;
     padding: 18px 35px;
-    background: #c79b52;
+    background: #c79b52; 
     color: white;
     text-decoration: none;
     font-size: 20px;
