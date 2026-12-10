@@ -1082,7 +1082,7 @@ footer {
 
 .deal-product-card button:hover {
     background: #a67c00;
-    transform: scale(1.03);
+    transform: scale(1.1);
 }
 
 .old-price {
